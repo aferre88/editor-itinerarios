@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor JSON - Itinerarios UC3M</title>
+    <link rel="stylesheet" href="json-editor.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    Editor de Itinerarios
+                </h1>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="uploadBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        Cargar JSON
+                    </button>
+                    <button class="btn btn-primary" id="downloadBtn" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Descargar JSON
+                    </button>
+                </div>
+            </div>
+            <input type="file" id="fileInput" accept=".json" style="display: none;">
+        </header>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+            <div class="empty-state-content">
+                <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                    <polyline points="13 2 13 9 20 9"></polyline>
+                </svg>
+                <h2>¡Comienza a Editar!</h2>
+                <p>Carga un archivo JSON para empezar a editar los datos de manera visual y sencilla</p>
+                <button class="btn btn-primary btn-lg" onclick="document.getElementById('uploadBtn').click()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    Cargar Archivo JSON
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content" id="mainContent" style="display: none;">
+            <!-- Tabs Navigation -->
+            <nav class="tabs-nav">
+                <button class="tab-btn active" data-tab="degrees">Grados</button>
+                <button class="tab-btn" data-tab="masters">Másteres</button>
+                <button class="tab-btn" data-tab="degree-families">Familias de Grado</button>
+                <button class="tab-btn" data-tab="master-categories">Categorías de Máster</button>
+                <button class="tab-btn" data-tab="matrix">Matriz de Accesos</button>
+            </nav>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- Degrees Tab -->
+                <div class="tab-pane active" id="tab-degrees">
+                    <div class="section-header">
+                        <h2>Grados Universitarios</h2>
+                        <button class="btn btn-primary" id="addDegreeBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Añadir Grado
+                        </button>
+                    </div>
+                    <div class="cards-grid" id="degreesGrid"></div>
+                </div>
+
+                <!-- Masters Tab -->
+                <div class="tab-pane" id="tab-masters">
+                    <div class="section-header">
+                        <h2>Programas de Máster</h2>
+                        <button class="btn btn-primary" id="addMasterBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Añadir Máster
+                        </button>
+                    </div>
+                    <div class="cards-grid" id="mastersGrid"></div>
+                </div>
+
+                <!-- Degree Families Tab -->
+                <div class="tab-pane" id="tab-degree-families">
+                    <div class="section-header">
+                        <h2>Familias de Grado</h2>
+                        <button class="btn btn-primary" id="addDegreeFamilyBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Añadir Familia
+                        </button>
+                    </div>
+                    <div class="cards-grid" id="degreeFamiliesGrid"></div>
+                </div>
+
+                <!-- Master Categories Tab -->
+                <div class="tab-pane" id="tab-master-categories">
+                    <div class="section-header">
+                        <h2>Categorías de Máster</h2>
+                        <button class="btn btn-primary" id="addMasterCategoryBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Añadir Categoría
+                        </button>
+                    </div>
+                    <div class="cards-grid" id="masterCategoriesGrid"></div>
+                </div>
+
+                <!-- Matrix Tab -->
+                <div class="tab-pane" id="tab-matrix">
+                    <div class="section-header">
+                        <h2>Matriz de Accesos</h2>
+                        <p class="section-description">Gestiona los accesos de cada grado a los diferentes másteres</p>
+                    </div>
+                    <div id="matrixContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for editing -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Editar</h3>
+                <button class="modal-close" id="closeModal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Form content will be inserted here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelBtn">Cancelar</button>
+                <button class="btn btn-primary" id="saveBtn">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="json-editor.js"></script>
+</body>
+
+</html>
